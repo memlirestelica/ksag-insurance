@@ -36,6 +36,9 @@ export function Footer() {
           </div>
           <div className="footer-col">
             <h4>{t.footer.legal}</h4>
+            <Link to="/versicherungen">{t.insurance.title}</Link>
+            <Link to="/buchhaltung">{t.nav.accounting}</Link>
+            <Link to="/privatkredit">{t.nav.credit}</Link>
             <Link to="/datenschutz">{t.footer.privacy}</Link>
             <Link to="/impressum">{t.footer.imprint}</Link>
             <Link to="/kontakt">{t.nav.contact}</Link>

@@ -6,8 +6,12 @@ export type NavKey =
   | "healthCompare"
   | "private"
   | "business"
+  | "accounting"
+  | "credit"
   | "tax"
   | "recommend"
+  | "sponsoring"
+  | "jobs"
   | "contact";
 
 export type ProductSection = {
@@ -23,6 +27,14 @@ export type Product = {
   short: string;
   lead: string;
   sections: ProductSection[];
+  linkTo?: string;
+  linkLabel?: string;
+};
+
+export type ProductGroup = {
+  title: string;
+  lead: string;
+  slugs: string[];
 };
 
 export type Dictionary = {
@@ -68,6 +80,8 @@ export type Dictionary = {
     visitEyebrow: string;
     visitTitle: string;
     visitLead: string;
+    reasonsTitle: string;
+    reasons: { title: string; text: string }[];
   };
   about: {
     title: string;
@@ -77,7 +91,7 @@ export type Dictionary = {
     values: { title: string; text: string }[];
     topicsTitle: string;
     topicsLead: string;
-    topics: string[];
+    topics: { label: string; to: string }[];
     partnersTitle: string;
     quotes: { quote: string; name: string; role: string }[];
   };
@@ -109,6 +123,39 @@ export type Dictionary = {
     title: string;
     lead: string;
     products: Product[];
+  };
+  accounting: {
+    title: string;
+    lead: string;
+    products: Product[];
+    groups: ProductGroup[];
+  };
+  insurance: {
+    title: string;
+    lead: string;
+  };
+  credit: {
+    title: string;
+    lead: string;
+    facts: { label: string; value: string }[];
+    rateNote: string;
+    body: string[];
+    requirementsTitle: string;
+    requirements: string[];
+    offersTitle: string;
+    offers: string[];
+    formTitle: string;
+    formNote: string;
+  };
+  sponsoring: {
+    title: string;
+    lead: string;
+    body: string;
+  };
+  jobs: {
+    title: string;
+    lead: string;
+    body: string;
   };
   tax: {
     title: string;

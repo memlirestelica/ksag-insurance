@@ -117,6 +117,41 @@ export function HomePage() {
       <section className="section staff-band">
         <div className="container staff-layout">
           <div>
+            <p className="eyebrow">{t.nav.credit}</p>
+            <h2 className="section-title">{t.credit.title}</h2>
+            <p className="section-sub">{t.credit.lead}</p>
+            <ul className="credit-facts">
+              {t.credit.facts.map((fact) => (
+                <li key={fact.label}>
+                  <strong>{fact.value}</strong>
+                  <span>{fact.label}</span>
+                </li>
+              ))}
+            </ul>
+            <Link className="btn btn-primary" to="/privatkredit">
+              {t.nav.credit}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <h2 className="section-title">{t.home.reasonsTitle}</h2>
+          <div className="home-cards">
+            {t.home.reasons.map((reason) => (
+              <article className="home-card" key={reason.title}>
+                <h3>{reason.title}</h3>
+                <p>{reason.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section staff-band">
+        <div className="container staff-layout">
+          <div>
             <h2 className="section-title">{t.home.staffTitle}</h2>
             <p className="section-sub">{t.home.staffBody}</p>
             <ul className="staff-list">

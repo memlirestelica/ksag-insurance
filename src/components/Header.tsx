@@ -7,12 +7,16 @@ const primaryLinks = [
   { to: "/uber-uns", key: "about" as const },
   { to: "/privatkunden", key: "private" as const },
   { to: "/firmenkunden", key: "business" as const },
-  { to: "/krankenkassenvergleich", key: "healthCompare" as const },
+  { to: "/buchhaltung", key: "accounting" as const },
+  { to: "/privatkredit", key: "credit" as const },
 ];
 
 const moreLinks = [
+  { to: "/krankenkassenvergleich", key: "healthCompare" as const },
   { to: "/steuerberatung", key: "tax" as const },
   { to: "/empfehlen", key: "recommend" as const },
+  { to: "/sponsoring", key: "sponsoring" as const },
+  { to: "/jobs", key: "jobs" as const },
 ];
 
 export function Header() {

@@ -8,8 +8,12 @@ export const it: Dictionary = {
     healthCompare: "Confronto casse malati",
     private: "Privati",
     business: "Aziende",
+    accounting: "Contabilità",
+    credit: "Credito privato",
     tax: "Consulenza fiscale",
     recommend: "Consiglia",
+    sponsoring: "Sponsorizzazioni",
+    jobs: "Lavoro e carriera",
     contact: "Contatto",
     cta: "Richiedi consulenza",
     more: "Altro",
@@ -46,9 +50,9 @@ export const it: Dictionary = {
     portraitRole: "Direttore · Dietlikon",
     portraitAlt: "Adem Delija, direttore di KSAG Insurance GmbH, nell'ufficio di Dietlikon",
     welcomeBody: [
-      "KSAG è un broker assicurativo indipendente che collabora con compagnie leader.",
-      "Dal 2017 consigliamo in modo indipendente da Dietlikon su assicurazioni, previdenza e pianificazione finanziaria.",
-      "Confrontiamo i prodotti, spieghiamo pro e contro e restiamo il vostro unico referente.",
+      "Siamo un consulente indipendente per assicurazioni e finanza. Consigliamo e seguiamo assicurazioni, previdenza e pianificazione finanziaria.",
+      "La collaborazione stretta con le principali società di assicurazione e finanza produce una soluzione complessiva secondo i vostri bisogni e obiettivi, come privati o come azienda.",
+      "Il primo colloquio è gratuito. L’ufficio è in Industriestrasse 14 a Dietlikon.",
     ],
     servicesTitle: "Servizi per la tranquillità della vostra vita",
     privateCardTitle: "Privati?",
@@ -69,41 +73,71 @@ export const it: Dictionary = {
     visitTitle: "Di persona a Dietlikon",
     visitLead:
       "Consulenza in Industriestrasse 14. La mappa indica la sede di KSAG Insurance GmbH.",
+    reasonsTitle: "Perché KSAG",
+    reasons: [
+      {
+        title: "La decisione giusta",
+        text: "Mettiamo l’esperienza al servizio dell’assicurazione adatta a voi e ci occupiamo della copertura di cui avete bisogno.",
+      },
+      {
+        title: "Un buon rapporto qualità-prezzo",
+        text: "Dopo il colloquio, e secondo i vostri desideri, ricevete un’offerta adatta al bisogno.",
+      },
+      {
+        title: "Tutte le prestazioni",
+        text: "Consigliamo privati e aziende. Un appuntamento basta per guardare insieme la situazione.",
+      },
+      {
+        title: "Vi teniamo aggiornati",
+        text: "Seguiamo le condizioni di mercato e vi avvisiamo quando qualcosa cambia per voi.",
+      },
+      {
+        title: "Un servizio di cui fidarsi",
+        text: "La raccomandazione poggia sulla vostra situazione. Il seguito è costruito intorno a essa.",
+      },
+      {
+        title: "Al sicuro, ovunque siate",
+        text: "Componiamo la copertura che desiderate e restiamo raggiungibili.",
+      },
+    ],
   },
   about: {
     title: "Chi siamo",
     lead: "Consulenza indipendente su assicurazioni e previdenza nella regione di Zurigo.",
     body: [
-      "KSAG Insurance GmbH consiglia dal 2017, da Dietlikon, in modo indipendente su assicurazioni, previdenza e pianificazione finanziaria.",
-      "Confrontiamo i prodotti per privati e aziende e spieghiamo vantaggi e svantaggi. Una sola persona resta il vostro referente per tutti i contratti.",
-      "Il primo colloquio è gratuito, per privati e aziende.",
+      "Siamo un consulente indipendente per assicurazioni e finanza. Consigliamo e seguiamo assicurazioni, previdenza e pianificazione finanziaria.",
+      "Grazie alla collaborazione stretta con le principali società di assicurazione e finanza, ricevete una soluzione complessiva secondo i vostri bisogni e obiettivi, come privati o come azienda.",
+      "Confrontiamo i prodotti e spieghiamo vantaggi e svantaggi. Una persona resta il referente per tutti i contratti. L’ufficio è in Industriestrasse 14 a Dietlikon e il primo colloquio è gratuito.",
     ],
     valuesTitle: "I nostri valori",
     values: [
       {
         title: "Professionalità",
-        text: "Un comportamento esemplare, un atteggiamento chiaro e standard etici alti.",
+        text: "Coltiviamo la professionalità con l’esempio, un atteggiamento costruttivo e standard etici alti.",
       },
-      { title: "Integrità", text: "Affidabilità in ogni parte della consulenza." },
       {
-        title: "Servizio",
-        text: "Soddisfazione grazie a un’assistenza accurata e a una soluzione adatta all’obiettivo.",
+        title: "Integrità",
+        text: "Manteniamo un alto grado di integrità in ogni parte della consulenza.",
+      },
+      {
+        title: "Qualità del servizio",
+        text: "La soddisfazione nasce da un servizio accurato e da una soluzione adatta all’obiettivo.",
       },
       {
         title: "Impegno",
-        text: "Un colloquio costruito sul bisogno del cliente.",
+        text: "Ci impegniamo per un servizio costruito sul bisogno del cliente.",
       },
     ],
     topicsTitle: "Altri temi",
     topicsLead:
       "Anche questi temi fanno parte della consulenza. Chiedeteci pure.",
     topics: [
-      "Contabilità",
-      "Consulenza legale",
-      "Consulenza aziendale",
-      "Immobili",
-      "Sponsorizzazioni",
-      "Lavoro e carriera",
+      { label: "Contabilità", to: "/buchhaltung" },
+      { label: "Consulenza legale", to: "/buchhaltung/rechtsberatung" },
+      { label: "Consulenza aziendale", to: "/buchhaltung/unternehmensberatung" },
+      { label: "Immobili", to: "/buchhaltung/liegenschaften" },
+      { label: "Sponsorizzazioni", to: "/sponsoring" },
+      { label: "Lavoro e carriera", to: "/jobs" },
     ],
     partnersTitle: "Cosa dicono i clienti",
     quotes: [
@@ -174,68 +208,61 @@ export const it: Dictionary = {
       {
         slug: "krankenversicherung",
         title: "Assicurazione malattia",
-        short: "Base e complementari su misura.",
-        lead: "Grazie a molte casse malati rispondiamo in modo individuale alle vostre esigenze.",
+        short: "Confrontare la base e pagare meno per le stesse prestazioni.",
+        lead: "Chi soggiorna in Svizzera deve stipulare l’assicurazione obbligatoria delle cure. Le condizioni cambiano da cantone a cantone.",
         sections: [
           {
-            title: "Assicurazione di base (LAMal)",
-            body: "Copertura obbligatoria per malattia, maternità e infortunio. Prestazioni identiche in tutta la Svizzera.",
-            bullets: [
-              "Modelli alternativi con possibile riduzione del premio",
-              "Il rischio infortunio può spesso essere escluso a seconda dell’impiego",
-            ],
+            title: "Cambiare cassa e risparmiare",
+            body: "Le prestazioni di base sono uguali. Cambiano il servizio e il premio. Cambiare l’assicurazione di base può comprare le stesse prestazioni a meno. Una franchigia più alta abbassa il premio. Chi lavora è di regola coperto contro gli infortuni dal datore di lavoro.",
           },
           {
-            title: "Assicurazioni complementari",
-            body: "Integrano prestazioni insufficienti o assenti nella base.",
-            note: "Concludere presto è spesso utile — età o salute possono limitare l’ammissione.",
+            title: "Termini",
+            body: "L’assicurazione di base obbligatoria si può cambiare ogni anno al 31 dicembre. La disdetta deve arrivare all’assicuratore attuale al più tardi il 30 novembre. Con la franchigia ordinaria la base si può cambiare anche al 30 giugno.",
+            note: "L’assicurazione complementare volontaria si disdice secondo il contratto. Dopo la disdetta non è garantito di poterla stipulare di nuovo più tardi.",
           },
         ],
       },
       {
         slug: "fahrzeugversicherung",
         title: "Assicurazione veicolo",
-        short: "RC, casco parziale e completa — confrontate con chiarezza.",
-        lead: "Tra le compagnie ci sono spesso grandi differenze di premio.",
+        short: "Quattro forme di assicurazione auto, con uno sconto fino al 20 percento.",
+        lead: "Ogni veicolo immatricolato ha bisogno di un’assicurazione di responsabilità civile. Le prestazioni si assomigliano. I premi no. Un confronto conviene.",
         sections: [
           {
-            title: "Coperture di base",
-            bullets: ["Responsabilità civile (obbligatoria)", "Casco parziale", "Casco completa"],
-          },
-          {
-            title: "Coperture aggiuntive",
-            bullets: ["Protezione bonus", "Danni da parcheggio", "Effetti personali", "Fari", "Protezione occupanti"],
+            title: "Quattro forme",
+            bullets: [
+              "Responsabilità civile, richiesta dalla legge",
+              "Casco parziale, volontaria",
+              "Casco collisione, volontaria",
+              "Assicurazione infortuni degli occupanti, volontaria",
+            ],
+            note: "Casco parziale, casco collisione e copertura occupanti differiscono molto per prestazioni, premi e sistemi bonus. Cerchiamo il pacchetto adatto alle vostre esigenze.",
           },
         ],
       },
       {
         slug: "hausratversicherung",
         title: "Assicurazione economia domestica",
-        short: "Protezione dei beni a casa.",
-        lead: "Copre gli oggetti mobili per uso privato. La somma deve corrispondere al valore di rimpiazzo.",
+        short: "Protezione quando in casa ci sono oggetti di valore.",
+        lead: "Se in casa ci sono molti oggetti di valore, una polizza economia domestica può essere utile. Paga per esempio un danno d’acqua dopo un temporale, un incendio o un’effrazione.",
         sections: [
-          { title: "Coperture di base", bullets: ["Fuoco", "Acqua", "Furto", "Rottura vetri"] },
           {
-            title: "Opzioni",
-            bullets: ["Casco economia domestica", "Protezione carte", "Bagagli", "Bici"],
-            note: "Segnalate i nuovi acquisti per evitare la sottoassicurazione.",
+            title: "Cosa si può includere",
+            body: "Oltre ai pericoli di base si possono aggiungere il furto semplice fuori casa, una casco e altri moduli. Il premio dipende dalla somma assicurata.",
+            note: "La somma dovrebbe corrispondere circa a quanto serve per sostituire l’economia domestica dopo un danno totale.",
           },
         ],
       },
       {
         slug: "privathaftpflichtversicherung",
         title: "Responsabilità civile privata",
-        short: "Protezione essenziale verso terzi.",
-        lead: "Individuale o familiare: copertura di pretese giustificate e difesa da quelle ingiustificate.",
+        short: "Protezione dalle pretese di terzi, spesso fino a 10 milioni di franchi.",
+        lead: "Chi causa un danno illecito a un’altra persona, di proposito o per negligenza, deve risarcirlo. Senza assicurazione si risponde con tutto il patrimonio.",
         sections: [
           {
-            title: "Copertura di base",
-            bullets: ["Danni alle persone", "Danni alle cose", "Spesso fino a CHF 10 mio."],
-          },
-          {
-            title: "Possibili opzioni",
-            bullets: ["Uso occasionale di veicoli altrui", "Caccia", "Aeromodelli", "Cose affittate o prestate"],
-            note: "Consiglio: sconti combinati con l’economia domestica sono frequenti.",
+            title: "Cosa fa la polizza",
+            body: "Copre i danni a persone e cose giustificati verso terzi e respinge le pretese ingiustificate. In questo senso agisce anche come protezione giuridica indiretta. Si assicura una persona o una famiglia.",
+            note: "A seconda dell’assicuratore e del premio, i danni sono di regola assicurati fino a 10 milioni di franchi. Somma e premio variano molto. Un confronto conviene.",
           },
         ],
       },
@@ -258,28 +285,51 @@ export const it: Dictionary = {
       {
         slug: "lebensversicherung",
         title: "Assicurazione sulla vita",
-        short: "Risparmiare per la pensione con una polizza di capitale.",
-        lead: "Un’assicurazione sulla vita a capitale permette di risparmiare per l’età e di restare assicurati allo stesso tempo.",
+        short: "Costituire un capitale per l’età e restare assicurati.",
+        lead: "L’assicurazione sulla vita nella previdenza privata costituisce un capitale e può offrire un vantaggio fiscale. Risparmiate per dopo e restate assicurati.",
         sections: [
           {
-            title: "Previdenza privata",
-            body: "Nella previdenza privata queste polizze costituiscono un capitale. A seconda del prodotto può esserci un vantaggio fiscale.",
+            title: "Quando la situazione cambia",
+            body: "Dopo l’apprendistato, gli studi, il matrimonio o un altro cambiamento, adattiamo i prodotti esistenti e mostriamo nuove soluzioni di previdenza per voi e la vostra famiglia.",
+          },
+          {
+            title: "Previdenza vincolata (pilastro 3a)",
+            body: "Con il pilastro 3a costruite un patrimonio in modo mirato e con un vantaggio fiscale. Stabilite voi i versamenti e il modo in cui il capitale è investito.",
+          },
+          {
+            title: "Previdenza libera (pilastro 3b)",
+            body: "L’assicurazione sulla vita a capitale del pilastro 3b permette di risparmiare per l’età. In parallelo siete assicurati voi e le persone vicine. La durata è libera, con un minimo di cinque anni.",
+            bullets: [
+              "Risparmiare per la previdenza privata con un vantaggio fiscale",
+              "Un tasso preferenziale per rendimenti più alti",
+              "Le persone designate sono coperte in caso di decesso fin dall’inizio",
+              "Con certe polizze la somma assicurata è garantita a scadenza o in caso di decesso",
+              "Una soluzione per ogni età e ogni reddito",
+              "Un complemento al 1° e al 2° pilastro per la famiglia, l’età o l’invalidità",
+              "Il pilastro 3a è deducibile dalle imposte",
+              "Copertura di impegni finanziari o ammortamento indiretto dell’abitazione",
+            ],
           },
         ],
       },
       {
         slug: "vorsorge",
         title: "Previdenza",
-        short: "Previdenza individuale per il vostro tenore di vita.",
-        lead: "Longevità e demografia sfidano i sistemi pensionistici. Ottimizziamo la vostra previdenza.",
+        short: "Tre pilastri, perché il tenore di vita regga in pensione.",
+        lead: "AVS, AI e il resto della previdenza poggiano su tre pilastri. Il terzo è volontario e si finanzia con mezzi propri. Lo Stato lo favorisce con sgravi fiscali.",
         sections: [
           {
             title: "Tre pilastri",
-            body: "AVS e AI sono il primo pilastro. La previdenza professionale e quella privata, pilastri 3a e 3b, li completano.",
+            bullets: [
+              "1° pilastro, AVS e AI: previdenza statale per il fabbisogno vitale",
+              "2° pilastro, previdenza professionale: insieme al primo deve permettere di continuare il tenore di vita raggiunto dopo il pensionamento",
+              "3° pilastro, previdenza privata: stabilite voi il tenore di vita desiderato",
+            ],
           },
           {
-            title: "Il nostro accompagnamento",
-            body: "Una soluzione secondo le vostre esigenze — confrontata e spiegata con chiarezza.",
+            title: "Pilastro 3a",
+            body: "Questa previdenza è aperta a chi lavora e può continuare fino a 70 anni. Le autorità fissano il massimo annuo. I versamenti si possono dedurre dalle imposte e l’avere non è soggetto all’imposta sulla sostanza.",
+            note: "Il denaro si può prelevare al più presto cinque anni prima dell’età AVS ordinaria. Se continuate a lavorare, il prelievo si può rinviare fino a cinque anni. Un prelievo anticipato è possibile, per esempio, per un’abitazione, un riscatto nella cassa pensione, l’inizio di un’attività indipendente, l’emigrazione, o una rendita AI se non c’è un’assicurazione complementare per il rischio d’invalidità.",
           },
         ],
       },
@@ -287,7 +337,9 @@ export const it: Dictionary = {
         slug: "kredite-und-hypotheken",
         title: "Crediti e ipoteche",
         short: "Credito privato, auto e di costruzione, oltre alle ipoteche.",
-        lead: "Come partner di finanziamento indipendente, KSAG confronta le offerte del mercato svizzero del credito e cerca una soluzione adatta al budget.",
+        lead: "Con un credito presso KSAG Insurance avete un partner di finanziamento indipendente. Conosciamo il mercato svizzero del credito e cerchiamo l’offerta adatta al budget.",
+        linkTo: "/privatkredit",
+        linkLabel: "Al credito privato",
         sections: [
           {
             title: "Quali finanziamenti",
@@ -314,65 +366,103 @@ export const it: Dictionary = {
   },
   business: {
     title: "Aziende",
-    lead: "Copertura su misura — dal personale ai beni e alla responsabilità.",
+    lead: "Protezione per patrimonio, reputazione e clienti. L’assicurazione aziendale limita rischi che possono colpire duramente il risultato.",
     products: [
       {
-        slug: "berufliche-vorsorge-bvg",
-        title: "Previdenza professionale (LPP)",
-        short: "2° pilastro per i collaboratori.",
-        lead: "Integra il 1° pilastro e mira a mantenere il tenore di vita.",
+        slug: "motorfahrzeugflotte",
+        title: "Flotta veicoli",
+        short: "La flotta si discute di persona.",
+        lead: "La pagina dettagliata è ancora in preparazione. Se assicurate più veicoli, prendiamo la flotta insieme.",
         sections: [
           {
-            title: "Minimo legale e oltre",
-            body: "I collaboratori sopra la soglia LPP devono essere assicurati. Potete migliorare le prestazioni.",
-          },
-          {
-            title: "Rischi assicurati",
-            bullets: ["18–24: invalidità", "25–pensionamento: invalidità, vecchiaia, decesso"],
+            title: "Consulenza personale",
+            body: "Confrontiamo responsabilità civile e casco per i veicoli dell’azienda e teniamo la copertura adatta all’uso.",
           },
         ],
       },
       {
-        slug: "unfallversicherung",
-        title: "Assicurazione infortuni",
-        short: "Protezione obbligatoria LAINF.",
-        lead: "Tutti i lavoratori in Svizzera devono essere assicurati — inclusi apprendisti e stagisti.",
+        slug: "betriebshaftpflicht-berufshaftpflicht",
+        title: "RC aziendale / RC professionale",
+        short: "Protezione quando l’attività danneggia un terzo.",
+        lead: "La RC aziendale e la RC professionale respingono le pretese ingiustificate e coprono quelle giustificate.",
         sections: [
           {
-            title: "Da 8 ore/settimana",
-            bullets: ["Infortuni professionali", "Malattie professionali", "Infortuni non professionali"],
+            title: "Cosa confrontiamo",
+            body: "Copertura e somma dipendono dall’attività e dal rischio. Componiamo la polizza così che azienda e professione restino chiaramente separate.",
           },
+        ],
+      },
+      {
+        slug: "sach-transportversicherung",
+        title: "Assicurazione cose e trasporti",
+        short: "Inventario, attività e trasporti.",
+        lead: "Quando arredi, merci o un trasporto vengono meno, l’assicurazione cose e trasporti copre la perdita finanziaria.",
+        sections: [
           {
-            title: "Sotto 8 ore/settimana",
-            bullets: ["Infortuni professionali", "Malattie professionali"],
-          },
-          {
-            title: "Prestazioni",
-            bullets: ["Indennità giornaliera", "Costi di cura", "Ricovero", "Rendite", "Complementare LAINF"],
+            title: "Temi tipici",
+            bullets: ["Inventario e arredi", "Merci e scorte", "Assicurazione trasporti"],
           },
         ],
       },
       {
         slug: "kollektive-krankentaggeldversicherung",
-        title: "Indennità giornaliera malattia collettiva",
-        short: "Protezione del reddito in caso di malattia.",
-        lead: "Supporta la continuazione del salario in caso di malattia — adatta alla vostra azienda.",
+        title: "Indennità giornaliera per malattia",
+        short: "Protezione del reddito quando il team è malato.",
+        lead: "Completa la protezione del personale e assicura la continuazione del salario in caso di malattia, adattata all’azienda.",
         sections: [
           {
-            title: "Vantaggio",
-            body: "Confrontiamo soluzioni collettive adatte a dimensioni e rischi.",
+            title: "Utilità",
+            body: "Confrontiamo soluzioni collettive e troviamo una copertura adatta a dimensione e rischio.",
           },
         ],
       },
       {
-        slug: "sach-und-haftpflichtversicherungen",
-        title: "Cose e responsabilità civile",
-        short: "Protezione per attività, inventario e responsabilità.",
-        lead: "RC aziendale, inventario e altri rischi — strutturati e confrontati.",
+        slug: "unfallversicherung",
+        title: "Assicurazione infortuni / complemento LAINF",
+        short: "Protezione LAINF obbligatoria, più un complemento.",
+        lead: "Tutti i lavoratori in Svizzera devono essere assicurati, compresi praticanti e apprendisti.",
         sections: [
           {
-            title: "Temi tipici",
-            bullets: ["RC aziendale e RC professionale", "Cose, inventario e trasporti", "Flotta veicoli"],
+            title: "Da 8 ore alla settimana",
+            bullets: ["Infortuni professionali", "Malattie professionali", "Infortuni non professionali"],
+          },
+          {
+            title: "Sotto le 8 ore alla settimana",
+            bullets: ["Infortuni professionali", "Malattie professionali"],
+          },
+          {
+            title: "Prestazioni, in sintesi",
+            bullets: ["Indennità giornaliera", "Costi di cura", "Degenza ospedaliera", "Rendite d’invalidità e per i superstiti", "Complemento LAINF"],
+          },
+        ],
+      },
+      {
+        slug: "berufliche-vorsorge-bvg",
+        title: "Previdenza professionale / LPP",
+        short: "2° pilastro per i collaboratori.",
+        lead: "La previdenza professionale integra il 1° pilastro e deve permettere di mantenere il tenore di vita abituale.",
+        sections: [
+          {
+            title: "Minimo legale e oltre",
+            body: "I collaboratori sopra la soglia d’entrata LPP devono essere assicurati. Come datore di lavoro potete prevedere prestazioni sopra il minimo.",
+          },
+          {
+            title: "Rischi assicurati",
+            bullets: ["18–24: invalidità", "Da 25 anni fino al pensionamento: invalidità, vecchiaia, decesso"],
+          },
+        ],
+      },
+      {
+        slug: "finanzierungen-kredite",
+        title: "Finanziamenti / crediti",
+        short: "Il finanziamento aziendale si discute di persona.",
+        lead: "La pagina dettagliata è ancora in preparazione. Il credito privato ha un’offerta a parte, con le condizioni pubblicate.",
+        linkTo: "/privatkredit",
+        linkLabel: "Al credito privato",
+        sections: [
+          {
+            title: "Consulenza personale",
+            body: "Per il finanziamento di un’azienda prendiamo la situazione e confrontiamo offerte adatte. Un credito privato non si chiede su questa pagina. Si discute sulla pagina del credito privato.",
           },
         ],
       },
@@ -380,26 +470,26 @@ export const it: Dictionary = {
   },
   tax: {
     title: "Consulenza fiscale",
-    lead: "Ottimizzare la dichiarazione — deduzioni ammesse e eventuale opposizione.",
+    lead: "Un prezzo contenuto: CHF 50 per i privati e CHF 100 per le aziende.",
     body: [
-      "La dichiarazione fiscale arriva presto ogni anno. Molti temono di aver dimenticato deduzioni.",
-      "Completiamo e ottimizziamo la dichiarazione, verifichiamo la tassazione e redigiamo un’opposizione se serve.",
-      "Un primo colloquio è gratuito.",
+      "Ogni anno la dichiarazione fiscale è di nuovo sul tavolo. Per questo ci siamo: la compiliamo noi per voi.",
+      "Esaminiamo i documenti, calcoliamo gli importi rilevanti e compiliamo la dichiarazione in forma elettronica, comprese le deduzioni di legge.",
     ],
-    pricingTitle: "Costi (demo)",
+    pricingTitle: "Costi",
     pricing: [
-      { label: "Apprendisti, studenti e pensionati", price: "CHF 35.00" },
-      { label: "Persone singole", price: "CHF 70.00" },
-      { label: "Coppie sposate", price: "CHF 95.00" },
-      { label: "Proprietari di abitazione*", price: "CHF 160.00" },
+      { label: "Privati", price: "CHF 50.00" },
+      { label: "Aziende", price: "CHF 100.00" },
     ],
-    pricingNote: "* incl. 15 allegati. Allegati aggiuntivi: CHF 5.– ciascuno.",
-    exclusion: "I lavoratori indipendenti sono esclusi da questa offerta.",
-    stepsTitle: "Pochi passi",
+    pricingNote:
+      "La consulenza fiscale più ampia per i clienti della contabilità, compresa la dichiarazione delle persone giuridiche, sta sotto Contabilità.",
+    exclusion: "",
+    stepsTitle: "I nostri servizi",
     steps: [
-      "Richiedere un appuntamento o una richiamata",
-      "Compilare il modulo di contatto",
-      "Vi contattiamo per i prossimi passi",
+      "Esame e ordinamento dei documenti fiscali",
+      "Lettura dei documenti e calcolo degli importi rilevanti",
+      "Compilazione elettronica della dichiarazione, con le deduzioni di legge",
+      "Ricevete il formulario pronto da firmare",
+      "Consulenza fiscale individuale",
     ],
   },
   recommend: {
@@ -594,9 +684,193 @@ export const it: Dictionary = {
     link: "Privacy",
   },
   whatsappLabel: "Chat su WhatsApp",
+  accounting: {
+    title: "Contabilità",
+    lead: "Due pacchetti: Basis per l’attività corrente e Premium quando servono strategia, immobili o una contabilità più ampia.",
+    products: [
+      {
+        slug: "allgemein",
+        title: "Generale",
+        short: "Quattro incontri e risposte senza limite.",
+        lead: "Nel pacchetto Basis l’accompagnamento generale è la cornice di tutto il resto.",
+        sections: [
+          {
+            title: "Incluso",
+            bullets: [
+              "Quattro incontri sulla situazione di partenza, sull’analisi intermedia e finale e sulla consegna dei documenti",
+              "Informazioni per telefono, Skype o e-mail senza limite",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "buchhaltung",
+        title: "Contabilità",
+        short: "Contabilità finanziaria, debitori, creditori e salari.",
+        lead: "La contabilità fa parte di Basis e anche di Premium.",
+        sections: [
+          {
+            title: "Incluso",
+            bullets: [
+              "Tenuta del libro mastro",
+              "Tenuta dei libri ausiliari (debitori e creditori)",
+              "Salari, compresi i conteggi mensili e il certificato di salario",
+              "Chiusura al 31.12. secondo il CO, con ammortamenti e accantonamenti secondo il diritto fiscale cantonale",
+              "Indicatori di bilancio e conto economico",
+              "Conteggi AVS e LAINF",
+              "Conteggi dell’imposta alla fonte",
+              "Licenza software «Vendita» e «Debitori» del partner informatico Comatic AG, per offerte e fatture ai clienti",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "steuerberatung",
+        title: "Consulenza fiscale",
+        short: "Dichiarazione tratta dalla contabilità, per persone e società.",
+        lead: "Questa consulenza fiscale appartiene al pacchetto Basis ed è per i clienti con contabilità. Le tariffe forfettarie di CHF 50 e CHF 100 stanno sulla pagina Consulenza fiscale.",
+        sections: [
+          {
+            title: "Ditte individuali e società di persone",
+            body: "Riporto delle cifre della contabilità nella dichiarazione delle persone fisiche del socio. La preparazione di quella dichiarazione non è inclusa.",
+          },
+          {
+            title: "Sagl e SA",
+            body: "Preparazione della dichiarazione delle persone giuridiche con le cifre della contabilità.",
+          },
+          {
+            title: "Dichiarazione del titolare",
+            bullets: [
+              "Formulario principale, compresi gli allegati",
+              "Elenco titoli e crediti fino a 10 posizioni",
+              "Elenco immobili fino a 6 immobili, compresi i costi di manutenzione",
+              "Riepilogo delle spese professionali",
+            ],
+          },
+          {
+            title: "Autorità e lavoro supplementare",
+            bullets: [
+              "Consulenza su IVA, imposta sugli utili immobiliari e imposte su successioni e donazioni",
+              "Rappresentanza presso le autorità fiscali",
+              "A tempo: procedura di tassazione e di ricorso, utile immobiliare, successioni e donazioni, dichiarazione dell’imposta sugli utili immobiliari",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "rechtsberatung",
+        title: "Consulenza legale",
+        short: "Diritto del lavoro e assicurazioni sociali.",
+        lead: "Nel pacchetto Basis rispondiamo a domande di diritto del lavoro e di diritto delle assicurazioni sociali.",
+        sections: [
+          {
+            title: "Diritto del lavoro",
+            body: "Consulenza secondo il CO e la legge sul lavoro: informazioni, e nei casi complessi dopo un confronto con un giurista, oltre a contratti di lavoro e disdette.",
+          },
+          {
+            title: "Assicurazioni sociali",
+            body: "Consulenza secondo LAVS, LADI, LPP, LAINF e LCA: informazioni, e nei casi complessi dopo un confronto con un giurista, oltre alla corrispondenza con le autorità su procura.",
+          },
+        ],
+      },
+      {
+        slug: "unternehmensberatung",
+        title: "Consulenza aziendale",
+        short: "Finanza, strategia, organizzazione e processi.",
+        lead: "La consulenza aziendale fa parte del pacchetto Premium.",
+        sections: [
+          {
+            title: "Incluso",
+            bullets: [
+              "Consulenza finanziaria: indicatori, piani di liquidità e di finanziamento, budget, valutazione",
+              "Strategia: strategie di azienda, di mercato e di crescita, modello di business",
+              "Organizzazione: sviluppo, ristrutturazione, risanamento",
+              "Processi: ottimizzazione, gestione dei processi, efficienza",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "liegenschaften",
+        title: "Immobili",
+        short: "Contabilità e gestione di immobili e oggetti in locazione.",
+        lead: "Gli immobili fanno parte di Premium e si appoggiano alla contabilità.",
+        sections: [
+          {
+            title: "Incluso",
+            bullets: [
+              "Libro mastro, libri ausiliari e salari, compreso il certificato di salario",
+              "Chiusura al 31.12. secondo il CO",
+              "Conteggio periodico delle pigioni e delle spese accessorie",
+              "Gestione di immobili e oggetti in locazione",
+              "Indirizzi di inquilini, custode e proprietari",
+              "Documentazione con piani e foto",
+              "Contratti di locazione",
+              "Indicatori di bilancio e conto economico",
+              "Conteggi AVS, LAINF e imposta alla fonte",
+              "Licenza «Vendita» e «Debitori» di Comatic AG per offerte e fatture ai clienti",
+            ],
+          },
+        ],
+      },
+    ],
+    groups: [
+      {
+        title: "Basis",
+        lead: "Generale, contabilità, consulenza fiscale e consulenza legale per l’attività corrente.",
+        slugs: ["allgemein", "buchhaltung", "steuerberatung", "rechtsberatung"],
+      },
+      {
+        title: "Premium",
+        lead: "Consulenza aziendale, immobili e la stessa contabilità di Basis.",
+        slugs: ["unternehmensberatung", "liegenschaften", "buchhaltung"],
+      },
+    ],
+  },
+  insurance: {
+    title: "Assicurazioni",
+    lead: "Malattia, vita, previdenza, veicolo, economia domestica e responsabilità civile privata. I testi stanno nelle pagine dei privati, così ogni polizza ha un solo posto.",
+  },
+  credit: {
+    title: "Credito privato",
+    lead: "Un partner di finanziamento indipendente al vostro fianco. Credito auto, credito di costruzione o credito privato: cerchiamo l’offerta adatta al budget.",
+    facts: [
+      { label: "Interesse", value: "Dal 5.9%" },
+      { label: "Durata", value: "6–120 mesi" },
+      { label: "Importo", value: "CHF 5'000–250'000" },
+      { label: "Importo del credito", value: "Dal 3.5%" },
+    ],
+    rateNote: "L’offerta parte dal 5.9 percento. L’importo del credito è indicato dal 3.5 percento.",
+    body: [
+      "Avete un reddito mensile regolare? Avete tra 18 e 65 anni? Abitate in Svizzera e avete la cittadinanza svizzera o un permesso B o C? Non avete esecuzioni, pignoramenti o attestati di carenza beni? Allora possiamo esaminare il credito desiderato.",
+      "KSAG Insurance conosce il mercato svizzero del credito. I crediti esistono anche con un’assicurazione delle rate. Questo formulario è una richiesta di consulenza. Non è una domanda vincolante a una banca.",
+    ],
+    requirementsTitle: "Requisiti abituali",
+    requirements: [
+      "Reddito mensile regolare",
+      "Età tra 18 e 65 anni",
+      "Domicilio in Svizzera, cittadinanza svizzera o permesso B o C",
+      "Nessuna esecuzione, pignoramento o attestato di carenza beni",
+    ],
+    offersTitle: "Quali finanziamenti",
+    offers: ["Credito privato", "Credito auto", "Credito di costruzione", "Credito con assicurazione delle rate"],
+    formTitle: "Consulenza per un credito privato",
+    formNote: "Vi richiamiamo per un colloquio. Qui non si concede un credito e non si firma un contratto.",
+  },
+  sponsoring: {
+    title: "Sponsorizzazioni",
+    lead: "Questa pagina è in costruzione.",
+    body: "Prendiamo volentieri le richieste di sponsorizzazione di persona. Scriveteci, rispondiamo.",
+  },
+  jobs: {
+    title: "Lavoro e carriera",
+    lead: "Questa pagina è in costruzione.",
+    body: "Pubblicheremo i posti aperti appena saranno definiti. Fino ad allora raggiungeteci con il formulario di contatto.",
+  },
   trust: {
     label: "Consulenza",
     stats: [
+      { value: "2009", label: "Con clienti dal" },
       { value: "164", label: "Aziende e partner" },
       { value: "1'700", label: "Clienti e contatti" },
       { value: "1'200", label: "Incontri svolti" },

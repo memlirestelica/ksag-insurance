@@ -3,14 +3,16 @@ import { PageHero } from "../components/PageHero";
 import { useLanguage } from "../i18n/LanguageContext";
 
 type ProductDetailPageProps = {
-  kind: "private" | "business";
+  kind: "private" | "business" | "accounting";
 };
 
 export function ProductDetailPage({ kind }: ProductDetailPageProps) {
   const { slug } = useParams();
   const { t } = useLanguage();
-  const data = kind === "private" ? t.private : t.business;
-  const base = kind === "private" ? "/privatkunden" : "/firmenkunden";
+  const data =
+    kind === "private" ? t.private : kind === "business" ? t.business : t.accounting;
+  const base =
+    kind === "private" ? "/privatkunden" : kind === "business" ? "/firmenkunden" : "/buchhaltung";
   const product = data.products.find((item) => item.slug === slug);
 
   if (!product) return <Navigate to={base} replace />;
@@ -37,9 +39,16 @@ export function ProductDetailPage({ kind }: ProductDetailPageProps) {
               {section.note ? <p className="note">{section.note}</p> : null}
             </article>
           ))}
-          <Link className="btn btn-primary" to="/kontakt">
-            {t.common.contactUs}
-          </Link>
+          <div className="detail-actions">
+            <Link className="btn btn-primary" to="/kontakt">
+              {t.common.contactUs}
+            </Link>
+            {product.linkTo && product.linkLabel ? (
+              <Link className="btn btn-ghost-dark" to={product.linkTo}>
+                {product.linkLabel}
+              </Link>
+            ) : null}
+          </div>
         </div>
       </section>
     </>

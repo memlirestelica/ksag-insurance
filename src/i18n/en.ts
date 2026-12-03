@@ -8,8 +8,12 @@ export const en: Dictionary = {
     healthCompare: "Health comparison",
     private: "Private clients",
     business: "Business clients",
+    accounting: "Bookkeeping",
+    credit: "Personal loan",
     tax: "Tax advice",
     recommend: "Refer us",
+    sponsoring: "Sponsoring",
+    jobs: "Jobs and careers",
     contact: "Contact",
     cta: "Book advice",
     more: "More",
@@ -46,9 +50,9 @@ export const en: Dictionary = {
     portraitRole: "Managing director · Dietlikon",
     portraitAlt: "Adem Delija, managing director of KSAG Insurance GmbH, in the Dietlikon office",
     welcomeBody: [
-      "KSAG is an independent insurance broker working with leading insurers.",
-      "Since 2017 we have advised independently from Dietlikon on insurance, pensions and financial planning.",
-      "We compare products, explain pros and cons, and remain your single point of contact.",
+      "We are an independent insurance and financial adviser. We advise and look after insurance, pension solutions and financial planning.",
+      "Close work with leading insurers and financial firms produces one overall solution for your needs and goals, whether you are a private client or a company.",
+      "The first meeting is free. The office is at Industriestrasse 14 in Dietlikon.",
     ],
     servicesTitle: "Services that bring peace of mind",
     privateCardTitle: "Private clients?",
@@ -68,41 +72,71 @@ export const en: Dictionary = {
     visitEyebrow: "Office",
     visitTitle: "Meet us in Dietlikon",
     visitLead: "Advice at Industriestrasse 14. The map marks the KSAG Insurance GmbH office.",
+    reasonsTitle: "Why KSAG",
+    reasons: [
+      {
+        title: "A sound decision",
+        text: "We use our experience to find the insurance that fits you, and we look after the cover you need.",
+      },
+      {
+        title: "Strong value",
+        text: "After the meeting, and along your wishes, you receive an offer that matches the need.",
+      },
+      {
+        title: "The full range",
+        text: "We advise on insurance for private clients and companies. One appointment is enough to look at the situation together.",
+      },
+      {
+        title: "We keep you current",
+        text: "We follow market terms and tell you when something changes for you.",
+      },
+      {
+        title: "A service you can trust",
+        text: "The recommendation rests on your situation. The follow-up is built around that.",
+      },
+      {
+        title: "Covered wherever you are",
+        text: "We put together the cover you want and stay reachable.",
+      },
+    ],
   },
   about: {
     title: "About us",
     lead: "Independent advice on insurance and pensions in the Zurich area.",
     body: [
-      "KSAG Insurance GmbH has advised independently on insurance, pensions and financial planning from Dietlikon since 2017.",
-      "We compare products for private and business clients and explain the trade-offs, so one person remains your contact for every policy.",
-      "The first consultation is free, for private clients and companies.",
+      "We are an independent insurance and financial adviser. We advise and look after insurance, pension solutions and financial planning.",
+      "Close work with leading insurers and financial firms produces one overall solution for your needs and goals, whether you are a private client or a company.",
+      "We compare products and explain the trade-offs. One person remains the contact for every policy. The office is at Industriestrasse 14 in Dietlikon, and the first meeting is free.",
     ],
     valuesTitle: "Our values",
     values: [
       {
         title: "Professionalism",
-        text: "Conduct by example, a clear attitude and high ethical standards.",
+        text: "We practise professionalism through conduct, a constructive attitude and high ethical standards.",
       },
-      { title: "Integrity", text: "Reliability in every part of the advice." },
       {
-        title: "Service",
-        text: "Satisfaction through careful support and a solution that fits the goal.",
+        title: "Integrity",
+        text: "We keep a high standard of integrity in every part of the advice.",
+      },
+      {
+        title: "Quality of service",
+        text: "Satisfaction comes from careful service and a solution that fits the goal.",
       },
       {
         title: "Commitment",
-        text: "A conversation shaped around what the client actually needs.",
+        text: "We commit to a service shaped around what the client needs.",
       },
     ],
     topicsTitle: "Further topics",
     topicsLead:
       "These topics are part of the advice as well. Ask us about them.",
     topics: [
-      "Bookkeeping",
-      "Legal advice",
-      "Business consulting",
-      "Property",
-      "Sponsoring",
-      "Jobs and careers",
+      { label: "Bookkeeping", to: "/buchhaltung" },
+      { label: "Legal advice", to: "/buchhaltung/rechtsberatung" },
+      { label: "Business consulting", to: "/buchhaltung/unternehmensberatung" },
+      { label: "Property", to: "/buchhaltung/liegenschaften" },
+      { label: "Sponsoring", to: "/sponsoring" },
+      { label: "Jobs and careers", to: "/jobs" },
     ],
     partnersTitle: "What clients say",
     quotes: [
@@ -173,68 +207,61 @@ export const en: Dictionary = {
       {
         slug: "krankenversicherung",
         title: "Health insurance",
-        short: "Basic and supplementary cover tailored to you.",
-        lead: "Working with many health insurers, we match cover to your needs.",
+        short: "Compare basic cover and pay less for the same benefits.",
+        lead: "Anyone staying in Switzerland must take out compulsory health care insurance. The conditions differ from canton to canton.",
         sections: [
           {
-            title: "Basic insurance (KVG)",
-            body: "Mandatory basic cover for illness, maternity and accident. Benefits are identical nationwide with an obligation to accept applicants.",
-            bullets: [
-              "Alternative models with possible premium reductions",
-              "Accident risk can often be excluded depending on employment",
-            ],
+            title: "Switch insurer and save",
+            body: "Basic benefits are the same. What differs is service and the premium. Switching basic insurance can buy the same benefits for less. A higher deductible lowers the premium. People in work are usually covered for accidents by their employer.",
           },
           {
-            title: "Supplementary insurance",
-            body: "Voluntary top-ups for benefits basic cover doesn’t fully include.",
-            note: "Earlier enrolment is often wise as age or health can limit acceptance.",
+            title: "Deadlines",
+            body: "Compulsory basic insurance can be switched each year to 31 December. Notice must reach the current insurer by 30 November at the latest. People with the ordinary deductible can also switch basic insurance to 30 June.",
+            note: "Voluntary supplementary insurance can be cancelled according to the contract. After cancellation there is no guarantee you can take it out again later.",
           },
         ],
       },
       {
         slug: "fahrzeugversicherung",
         title: "Motor insurance",
-        short: "Liability, partial and fully comprehensive — clearly compared.",
-        lead: "Premiums differ widely between insurers. Comparison pays off.",
+        short: "Four kinds of car insurance, with a discount of up to 20 percent.",
+        lead: "Every registered vehicle needs liability insurance. The benefits are similar. The premiums are not. A comparison pays off.",
         sections: [
           {
-            title: "Core cover",
-            bullets: ["Third-party liability (mandatory)", "Partial casco", "Fully comprehensive"],
-          },
-          {
-            title: "Add-ons",
-            bullets: ["Bonus protection", "Parking damage", "Personal belongings", "Headlights", "Occupant protection"],
+            title: "Four kinds",
+            bullets: [
+              "Liability insurance, required by law",
+              "Partial casco, voluntary",
+              "Collision casco, voluntary",
+              "Passenger accident insurance, voluntary",
+            ],
+            note: "Partial casco, collision casco and passenger cover differ widely in benefits, premiums and bonus systems. We look for the package that fits your requirements.",
           },
         ],
       },
       {
         slug: "hausratversicherung",
         title: "Household contents",
-        short: "Protection for belongings at home.",
-        lead: "Covers movable private belongings. Sums should match replacement value.",
+        short: "Cover when valuable things are at home.",
+        lead: "If many valuable items are at home, a household policy can make sense. It pays, for example, for storm water damage, fire, or a break-in.",
         sections: [
-          { title: "Core cover", bullets: ["Fire", "Water", "Theft", "Glass"] },
           {
-            title: "Optional add-ons",
-            bullets: ["Contents casco", "Card protection", "Travel luggage", "Bike cover"],
-            note: "Report new purchases to avoid underinsurance.",
+            title: "What can be included",
+            body: "Besides the basic perils, simple theft away from home, a casco cover and other parts can be added. The premium depends on the sum insured.",
+            note: "The sum should be about what you would need to replace the household contents after a total loss.",
           },
         ],
       },
       {
         slug: "privathaftpflichtversicherung",
         title: "Personal liability",
-        short: "Essential cover for damage to third parties.",
-        lead: "Individual or family cover for justified claims and defence against unjustified ones.",
+        short: "Protection against third-party claims, often up to CHF 10 million.",
+        lead: "Anyone who unlawfully causes damage to another person, on purpose or by negligence, must pay compensation. Without insurance, that liability reaches the whole of your assets.",
         sections: [
           {
-            title: "Core cover",
-            bullets: ["Personal injury", "Property damage", "Limits often up to CHF 10m"],
-          },
-          {
-            title: "Possible add-ons",
-            bullets: ["Occasional use of others’ vehicles", "Hunter liability", "Model aircraft", "Rented or borrowed items"],
-            note: "Tip: combination discounts with household cover are common.",
+            title: "What the policy does",
+            body: "It covers justified injury and property claims by third parties and rejects unjustified ones. In that sense it also works as indirect legal protection. Cover is for one person or for a family.",
+            note: "Depending on the insurer and the premium, claims are usually insured up to CHF 10 million. Sums and premiums vary widely. A comparison pays off.",
           },
         ],
       },
@@ -257,28 +284,51 @@ export const en: Dictionary = {
       {
         slug: "lebensversicherung",
         title: "Life insurance",
-        short: "Save for retirement with a savings policy.",
-        lead: "A savings life policy lets you put money aside for retirement and stay insured at the same time.",
+        short: "Build capital for retirement and stay insured.",
+        lead: "Life insurance in private provision builds capital and can bring a tax advantage. You save for later and remain insured.",
         sections: [
           {
-            title: "Private provision",
-            body: "Within private provision these policies build capital. Depending on the product, a tax advantage can apply.",
+            title: "When life changes",
+            body: "After an apprenticeship, studies, marriage or another change, we adapt existing products and show new pension solutions for you and your family.",
+          },
+          {
+            title: "Tied provision (pillar 3a)",
+            body: "With tied pillar 3a provision you build assets on purpose, and with a tax advantage. You set the payments yourself, and you decide how the capital is invested.",
+          },
+          {
+            title: "Flexible provision (pillar 3b)",
+            body: "A savings life policy in pillar 3b lets you save for retirement. At the same time you and the people close to you are insured. The term is yours to choose, with a minimum of five years.",
+            bullets: [
+              "Save for private provision with a tax advantage",
+              "A preferential interest rate for higher returns",
+              "Named beneficiaries are covered for death from the start",
+              "With certain policies the sum insured is guaranteed at the end of the term or on death",
+              "A solution for every age and income",
+              "Extra cover, beside pillars 1 and 2, for family, retirement or disability",
+              "Pillar 3a can be deducted from tax",
+              "Cover for financial obligations, or indirect repayment of a home loan",
+            ],
           },
         ],
       },
       {
         slug: "vorsorge",
         title: "Provision",
-        short: "Personal retirement planning for your standard of living.",
-        lead: "Longevity and demographics challenge pension systems. We help optimise your private provision.",
+        short: "Three pillars, so the standard of living holds in retirement.",
+        lead: "AHV, IV and the rest of the pension system rest on three pillars. The third is voluntary and paid from your own money. The state supports it with tax relief.",
         sections: [
           {
             title: "Three pillars",
-            body: "AHV and IV are the first pillar. Occupational pensions and private provision, pillars 3a and 3b, complete them.",
+            bullets: [
+              "Pillar 1, AHV and IV: state provision for basic needs",
+              "Pillar 2, occupational pension: together with the first pillar, it should carry the standard of living you have reached into retirement",
+              "Pillar 3, private provision: you set the standard of living you want",
+            ],
           },
           {
-            title: "How we help",
-            body: "We build a solution around your needs — clearly compared and explained.",
+            title: "Pillar 3a",
+            body: "This form is open to people in work and can continue until age 70. The authorities set the yearly maximum. Payments can be deducted from tax, and the balance is not subject to wealth tax.",
+            note: "The money can be withdrawn at the earliest five years before ordinary AHV age. If you keep working, withdrawal can be deferred by up to five years. Early withdrawal is possible, for example, to buy a home, to buy into the pension fund, to become self-employed, to emigrate, or when an IV pension starts and there is no extra cover for disability.",
           },
         ],
       },
@@ -286,7 +336,9 @@ export const en: Dictionary = {
         slug: "kredite-und-hypotheken",
         title: "Loans and mortgages",
         short: "Personal, car and construction loans, plus mortgages.",
-        lead: "As an independent financing partner, KSAG compares offers on the Swiss credit market and looks for one that fits the budget.",
+        lead: "With a loan from KSAG Insurance you have an independent financing partner. We know the Swiss credit market and look for the offer that fits the budget.",
+        linkTo: "/privatkredit",
+        linkLabel: "Personal loan",
         sections: [
           {
             title: "What we arrange",
@@ -313,65 +365,109 @@ export const en: Dictionary = {
   },
   business: {
     title: "Business clients",
-    lead: "Tailored cover for companies — from people to property and liability.",
+    lead: "Protection for assets, reputation and customers. Business insurance limits risks that can hit the result hard.",
     products: [
       {
-        slug: "berufliche-vorsorge-bvg",
-        title: "Occupational pension (BVG)",
-        short: "2nd pillar for your employees.",
-        lead: "Occupational pensions complement the 1st pillar and help maintain living standards.",
+        slug: "motorfahrzeugflotte",
+        title: "Vehicle fleet",
+        short: "Fleet cover is discussed in person.",
+        lead: "The full page is still being completed. If you insure several vehicles, we take the fleet on together.",
         sections: [
           {
-            title: "Legal minimum & beyond",
-            body: "Employees above the BVG entry threshold must be insured. You can enhance benefits beyond the minimum.",
-          },
-          {
-            title: "Insured risks",
-            bullets: ["Ages 18–24: disability", "Ages 25–retirement: disability, old age, death"],
+            title: "Personal advice",
+            body: "We compare liability and casco for the vehicles in your business and keep the cover aligned with how they are used.",
           },
         ],
       },
       {
-        slug: "unfallversicherung",
-        title: "Accident insurance",
-        short: "Mandatory UVG protection.",
-        lead: "All employees in Switzerland must be insured — including apprentices and interns.",
+        slug: "betriebshaftpflicht-berufshaftpflicht",
+        title: "Business and professional liability",
+        short: "Cover when the business or the profession harms a third party.",
+        lead: "Business and professional liability reject unjustified claims and cover justified ones.",
         sections: [
           {
-            title: "8+ hours/week",
-            bullets: ["Occupational accidents", "Occupational disease", "Non-occupational accidents"],
+            title: "What we compare",
+            body: "Cover and the sum depend on the activity and the risk. We set the policy so the business and the profession stay clearly separated.",
           },
+        ],
+      },
+      {
+        slug: "sach-transportversicherung",
+        title: "Property and transport",
+        short: "Inventory, operations and transport.",
+        lead: "When fittings, goods or a shipment fail, property and transport insurance covers the financial loss.",
+        sections: [
           {
-            title: "Under 8 hours/week",
-            bullets: ["Occupational accidents", "Occupational disease"],
-          },
-          {
-            title: "Benefits overview",
-            bullets: ["Daily allowance", "Medical costs", "Hospital stay", "Disability and survivors’ pensions", "Supplementary accident cover"],
+            title: "Typical topics",
+            bullets: ["Inventory and business fittings", "Goods and stock", "Transport insurance"],
           },
         ],
       },
       {
         slug: "kollektive-krankentaggeldversicherung",
-        title: "Collective daily sickness benefits",
-        short: "Income protection for illness in your team.",
-        lead: "Supports salary continuation during illness — adapted to your company.",
+        title: "Daily sickness benefits",
+        short: "Income protection when your team is ill.",
+        lead: "It supports staff cover and salary continuation during illness, adapted to your company.",
         sections: [
           {
             title: "Value",
-            body: "We compare collective solutions that fit your size and risk profile.",
+            body: "We compare collective solutions and find cover that fits the size of the business and the risk.",
           },
         ],
       },
       {
-        slug: "sach-und-haftpflichtversicherungen",
-        title: "Property & liability",
-        short: "Cover for operations, inventory and liability.",
-        lead: "From business liability to inventory — structured clearly and compared.",
+        slug: "unfallversicherung",
+        title: "Accident insurance / UVG supplement",
+        short: "Mandatory UVG protection, plus a supplement.",
+        lead: "Every employee in Switzerland must be insured, including interns and apprentices.",
         sections: [
           {
-            title: "Typical topics",
-            bullets: ["Business and professional liability", "Property, inventory and transport", "Vehicle fleet"],
+            title: "From 8 hours a week",
+            bullets: ["Occupational accidents", "Occupational illness", "Non-occupational accidents"],
+          },
+          {
+            title: "Under 8 hours a week",
+            bullets: ["Occupational accidents", "Occupational illness"],
+          },
+          {
+            title: "Benefits, in outline",
+            bullets: [
+              "Daily allowance",
+              "Treatment costs",
+              "Hospital stay",
+              "Disability and survivors’ pensions",
+              "UVG supplement",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "berufliche-vorsorge-bvg",
+        title: "Occupational pension / BVG",
+        short: "Second pillar for your employees.",
+        lead: "The occupational pension complements the first pillar and should make it possible to keep the usual standard of living.",
+        sections: [
+          {
+            title: "Legal minimum and more",
+            body: "Employees above the BVG entry threshold must be insured. As an employer you can set benefits above the minimum.",
+          },
+          {
+            title: "Insured risks",
+            bullets: ["18–24: disability", "25 until retirement: disability, old age, death"],
+          },
+        ],
+      },
+      {
+        slug: "finanzierungen-kredite",
+        title: "Financing and loans",
+        short: "Business financing is discussed in person.",
+        lead: "The full page is still being completed. A personal loan has its own offer, with the published terms.",
+        linkTo: "/privatkredit",
+        linkLabel: "Personal loan",
+        sections: [
+          {
+            title: "Personal advice",
+            body: "For company financing we take the situation and compare suitable offers. A personal loan is not requested on this page. It is discussed on the personal-loan page.",
           },
         ],
       },
@@ -379,26 +475,26 @@ export const en: Dictionary = {
   },
   tax: {
     title: "Tax advice",
-    lead: "Optimise your tax return — use lawful deductions and support objections if needed.",
+    lead: "A modest fee: CHF 50 for private clients and CHF 100 for companies.",
     body: [
-      "The tax return arrives fast each year. Many people worry deductions were missed.",
-      "We complete and optimise the return, review assessments and file objections when needed.",
-      "A first conversation is free.",
+      "Every year the tax return is on the table again. That is what we are here for: we fill it in for you.",
+      "We sort the papers, calculate the relevant amounts and complete the return electronically, including the lawful deductions.",
     ],
-    pricingTitle: "Fees (demo)",
+    pricingTitle: "Fees",
     pricing: [
-      { label: "Apprentices, students and retirees", price: "CHF 35.00" },
-      { label: "Individuals", price: "CHF 70.00" },
-      { label: "Married couples", price: "CHF 95.00" },
-      { label: "Homeowners*", price: "CHF 160.00" },
+      { label: "Private clients", price: "CHF 50.00" },
+      { label: "Companies", price: "CHF 100.00" },
     ],
-    pricingNote: "* includes 15 attachments. Extra attachments: CHF 5.– each.",
-    exclusion: "Self-employed persons are excluded from this offer.",
-    stepsTitle: "A few steps",
+    pricingNote:
+      "The fuller tax service for bookkeeping clients, including the company tax return, is under Bookkeeping.",
+    exclusion: "",
+    stepsTitle: "What we do",
     steps: [
-      "Request an appointment or a call-back",
-      "Complete the contact form",
-      "We contact you to plan next steps",
+      "Review and sort your tax papers",
+      "Read the papers and calculate the relevant amounts",
+      "Complete the tax return electronically, including the lawful deductions",
+      "You receive the finished form to sign",
+      "Individual tax advice",
     ],
   },
   recommend: {
@@ -593,9 +689,193 @@ export const en: Dictionary = {
     link: "Privacy",
   },
   whatsappLabel: "Chat on WhatsApp",
+  accounting: {
+    title: "Bookkeeping",
+    lead: "Two packages: Basis for day-to-day work, and Premium when strategy, property or a deeper set of books is needed.",
+    products: [
+      {
+        slug: "allgemein",
+        title: "General",
+        short: "Four meetings and unlimited answers.",
+        lead: "In the Basis package, general support is the frame for everything else.",
+        sections: [
+          {
+            title: "Included",
+            bullets: [
+              "Four meetings on the starting point, the interim and final review, and handing over documents",
+              "Answers by phone, Skype or email without a limit",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "buchhaltung",
+        title: "Bookkeeping",
+        short: "Financial, debtor, creditor and payroll books.",
+        lead: "Bookkeeping is part of Basis and also part of Premium.",
+        sections: [
+          {
+            title: "Included",
+            bullets: [
+              "General ledger",
+              "Subsidiary ledgers for debtors and creditors",
+              "Payroll, including monthly payslips and the salary certificate",
+              "Year-end accounts to 31 December under the Code of Obligations, with depreciation and provisions under cantonal tax law",
+              "Figures from the balance sheet and income statement",
+              "AHV and UVG statements",
+              "Withholding-tax statements",
+              "Software licence for “Sales” and “Debtors” from the IT partner Comatic AG, for quotes and customer invoices",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "steuerberatung",
+        title: "Tax advice",
+        short: "Tax returns drawn from the books, for people and companies.",
+        lead: "This tax service belongs to the Basis package and is for clients with bookkeeping. The flat fees of CHF 50 and CHF 100 are on the Tax advice page.",
+        sections: [
+          {
+            title: "Sole traders and partnerships",
+            body: "Transfer of the figures from the books into the owner’s personal tax return. Preparing that return itself is not included.",
+          },
+          {
+            title: "GmbH and AG",
+            body: "Preparation of the company tax return from the figures in the books.",
+          },
+          {
+            title: "The owner’s personal tax return",
+            bullets: [
+              "Main form, including the supplementary forms",
+              "Securities and credit list up to 10 positions",
+              "Property list up to 6 properties, including maintenance costs",
+              "Summary of professional expenses",
+            ],
+          },
+          {
+            title: "Authorities and extra work",
+            bullets: [
+              "Advice on VAT, property-gains tax, and inheritance and gift tax",
+              "Representation before the tax authorities",
+              "Charged by time: assessment and appeal proceedings, property-gains tax, inheritance and gift tax, and the property-gains tax return",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "rechtsberatung",
+        title: "Legal advice",
+        short: "Employment law and social-insurance law.",
+        lead: "In the Basis package we answer questions of employment and social-insurance law.",
+        sections: [
+          {
+            title: "Employment law",
+            body: "Advice under the Code of Obligations and the Employment Act: answers, and in complex cases after speaking with a lawyer, plus employment contracts and notices of termination.",
+          },
+          {
+            title: "Social-insurance law",
+            body: "Advice under AHVG, AVIG, BVG, UVG and KTG: answers, and in complex cases after speaking with a lawyer, plus correspondence with the authorities under a power of attorney.",
+          },
+        ],
+      },
+      {
+        slug: "unternehmensberatung",
+        title: "Business consulting",
+        short: "Finance, strategy, organisation and processes.",
+        lead: "Business consulting is part of the Premium package.",
+        sections: [
+          {
+            title: "Included",
+            bullets: [
+              "Financial advice: figures, liquidity and finance plans, budgets, company valuation",
+              "Strategy: company, market and growth strategies, and the business model",
+              "Organisation: development, restructuring, turnaround",
+              "Processes: improvement, process management, efficiency",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "liegenschaften",
+        title: "Property",
+        short: "Books and administration for buildings and rented units.",
+        lead: "Property is part of Premium and builds on the bookkeeping.",
+        sections: [
+          {
+            title: "Included",
+            bullets: [
+              "General ledger, subsidiary ledgers and payroll, including the salary certificate",
+              "Year-end accounts to 31 December under the Code of Obligations",
+              "Periodic rent statements and service-charge statements",
+              "Administration of buildings and rented units",
+              "Addresses of tenants, the caretaker and the owners",
+              "Documentation with plans and photos",
+              "Tenancy agreements",
+              "Figures from the balance sheet and income statement",
+              "AHV, UVG and withholding-tax statements",
+              "Software licence for “Sales” and “Debtors” from Comatic AG, for quotes and customer invoices",
+            ],
+          },
+        ],
+      },
+    ],
+    groups: [
+      {
+        title: "Basis",
+        lead: "General support, bookkeeping, tax advice and legal advice for the running business.",
+        slugs: ["allgemein", "buchhaltung", "steuerberatung", "rechtsberatung"],
+      },
+      {
+        title: "Premium",
+        lead: "Business consulting, property, and the same bookkeeping as in Basis.",
+        slugs: ["unternehmensberatung", "liegenschaften", "buchhaltung"],
+      },
+    ],
+  },
+  insurance: {
+    title: "Insurance",
+    lead: "Health, life, pensions, motor, household contents and personal liability. The text lives with the private-client pages, so each policy has one place.",
+  },
+  credit: {
+    title: "Personal loan",
+    lead: "An independent financing partner beside you. Car loan, building loan or personal loan: we look for the offer that fits the budget.",
+    facts: [
+      { label: "Interest", value: "From 5.9%" },
+      { label: "Term", value: "6–120 months" },
+      { label: "Amount", value: "CHF 5,000–250,000" },
+      { label: "Loan amount", value: "From 3.5%" },
+    ],
+    rateNote: "The offer starts at 5.9 percent. The loan amount is advertised from 3.5 percent.",
+    body: [
+      "Do you have a regular monthly income? Are you between 18 and 65? Do you live in Switzerland and hold Swiss citizenship or a B or C permit? Are you free of debt collection, attachment and certificates of loss? Then we can look at the loan you want.",
+      "KSAG Insurance knows the Swiss credit market. Loans are also available with instalment insurance. This form is a request for advice. It is not a binding application to a bank.",
+    ],
+    requirementsTitle: "Usual requirements",
+    requirements: [
+      "Regular monthly income",
+      "Age between 18 and 65",
+      "Resident in Switzerland, with Swiss citizenship or a B or C permit",
+      "No debt collection, attachment or certificate of loss",
+    ],
+    offersTitle: "What we arrange",
+    offers: ["Personal loan", "Car loan", "Building loan", "Loan with instalment insurance"],
+    formTitle: "Advice on a personal loan",
+    formNote: "We will come back to you for a conversation. No loan is granted here, and no contract is signed.",
+  },
+  sponsoring: {
+    title: "Sponsoring",
+    lead: "This page is still being built.",
+    body: "We are glad to take sponsoring requests in person. Write to us and we will reply.",
+  },
+  jobs: {
+    title: "Jobs and careers",
+    lead: "This page is still being built.",
+    body: "We will publish open roles once they are fixed. Until then, reach us through the contact form.",
+  },
   trust: {
     label: "Advice",
     stats: [
+      { value: "2009", label: "With clients since" },
       { value: "164", label: "Firms and partners" },
       { value: "1,700", label: "Clients and contacts" },
       { value: "1,200", label: "Consultations held" },

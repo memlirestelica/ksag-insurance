@@ -23,8 +23,8 @@ export function TaxPage() {
               </div>
             ))}
           </div>
-          <p className="note">{t.tax.pricingNote}</p>
-          <p className="note">{t.tax.exclusion}</p>
+          {t.tax.pricingNote ? <p className="note">{t.tax.pricingNote}</p> : null}
+          {t.tax.exclusion ? <p className="note">{t.tax.exclusion}</p> : null}
 
           <h2>{t.tax.stepsTitle}</h2>
           <ol className="step-list">
