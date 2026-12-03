@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { PageHero } from "../components/PageHero";
 import { useLanguage } from "../i18n/LanguageContext";
 
@@ -36,7 +37,9 @@ export function AboutPage() {
           <p>{t.about.topicsLead}</p>
           <ul className="topic-list">
             {t.about.topics.map((topic) => (
-              <li key={topic}>{topic}</li>
+              <li key={topic.to}>
+                <Link to={topic.to}>{topic.label}</Link>
+              </li>
             ))}
           </ul>
         </div>
