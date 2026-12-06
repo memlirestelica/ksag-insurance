@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLanguage } from "../i18n/LanguageContext";
 import { easeOut } from "../motion";
@@ -66,7 +66,7 @@ export function Header() {
   const logoTimer = useRef<number>(0);
   const sunsetTimer = useRef<number>(0);
 
-  const onLogoMarkClick = (event: MouseEvent) => {
+  const onLogoMarkClick = (event: ReactMouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
     logoHits.current += 1;
