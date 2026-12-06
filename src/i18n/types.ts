@@ -135,6 +135,8 @@ export type Dictionary = {
     lead: string;
   };
   credit: {
+    eyebrow: string;
+    heroTitle: string;
     title: string;
     lead: string;
     facts: { label: string; value: string }[];
@@ -207,6 +209,7 @@ export type Dictionary = {
     terms: string;
     imprint: string;
     rights: string;
+    madeBy: string;
   };
   privacy: {
     title: string;

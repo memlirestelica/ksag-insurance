@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
+import { BusinessProductCard } from "../components/BusinessProductCard";
 import { PageHero } from "../components/PageHero";
 import type { Product } from "../i18n";
 import { useLanguage } from "../i18n/LanguageContext";
+import { photos, productPhoto } from "../photos";
 
 type ProductsPageProps = {
   kind: "private" | "business";
@@ -10,24 +11,23 @@ type ProductsPageProps = {
 export function ProductsPage({ kind }: ProductsPageProps) {
   const { t } = useLanguage();
   const data = kind === "private" ? t.private : t.business;
-  const base = kind === "private" ? "/privatkunden" : "/firmenkunden";
 
   return (
     <>
-      <PageHero title={data.title} lead={data.lead} />
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container product-grid">
+      <PageHero
+        title={data.title}
+        lead={data.lead}
+        image={kind === "private" ? photos.privateHome : photos.business}
+      />
+      <section className="section section-after-hero">
+        <div className="container biz-product-list">
           {data.products.map((product: Product, index) => (
-            <Link
-              className="product-card"
+            <BusinessProductCard
               key={product.slug}
-              to={`${base}/${product.slug}`}
-            >
-              <span>0{index + 1}</span>
-              <h2>{product.title}</h2>
-              <p>{product.short}</p>
-              <em>{t.common.more}</em>
-            </Link>
+              product={product}
+              image={productPhoto(product.slug)}
+              index={index}
+            />
           ))}
         </div>
       </section>

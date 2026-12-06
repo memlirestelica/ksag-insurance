@@ -1,14 +1,15 @@
 import { Link } from "react-router-dom";
 import { PageHero } from "../components/PageHero";
 import { useLanguage } from "../i18n/LanguageContext";
+import { photos } from "../photos";
 
 export function TaxPage() {
   const { t } = useLanguage();
 
   return (
     <>
-      <PageHero title={t.tax.title} lead={t.tax.lead} />
-      <section className="section" style={{ paddingTop: 0 }}>
+      <PageHero title={t.tax.title} lead={t.tax.lead} image={photos.tax} />
+      <section className="section section-after-hero">
         <div className="container prose">
           {t.tax.body.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>

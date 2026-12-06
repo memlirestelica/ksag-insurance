@@ -132,9 +132,9 @@ export const en: Dictionary = {
       "These topics are part of the advice as well. Ask us about them.",
     topics: [
       { label: "Bookkeeping", to: "/buchhaltung" },
-      { label: "Legal advice", to: "/buchhaltung/rechtsberatung" },
-      { label: "Business consulting", to: "/buchhaltung/unternehmensberatung" },
-      { label: "Property", to: "/buchhaltung/liegenschaften" },
+      { label: "Legal advice", to: "/buchhaltung#rechtsberatung" },
+      { label: "Business consulting", to: "/buchhaltung#unternehmensberatung" },
+      { label: "Property", to: "/buchhaltung#liegenschaften" },
       { label: "Sponsoring", to: "/sponsoring" },
       { label: "Jobs and careers", to: "/jobs" },
     ],
@@ -551,6 +551,7 @@ export const en: Dictionary = {
     terms: "Terms",
     imprint: "Imprint",
     rights: "© 2026 KSAG Insurance GmbH. All rights reserved.",
+    madeBy: "Want a website like this?",
   },
   privacy: {
     title: "Privacy policy",
@@ -837,18 +838,22 @@ export const en: Dictionary = {
     lead: "Health, life, pensions, motor, household contents and personal liability. The text lives with the private-client pages, so each policy has one place.",
   },
   credit: {
+    eyebrow: "Financing",
+    heroTitle: "A loan that fits your plans",
     title: "Personal loan",
-    lead: "An independent financing partner beside you. Car loan, building loan or personal loan: we look for the offer that fits the budget.",
+    lead:
+      "Independent advice for car loans, building loans and personal loans. We compare Swiss offers and find the rate that matches your budget.",
     facts: [
-      { label: "Interest", value: "From 5.9%" },
+      { label: "Guide rate", value: "From 5.9%" },
       { label: "Term", value: "6–120 months" },
       { label: "Amount", value: "CHF 5,000–250,000" },
-      { label: "Loan amount", value: "From 3.5%" },
+      { label: "Special terms", value: "From 3.5%" },
     ],
-    rateNote: "The offer starts at 5.9 percent. The loan amount is advertised from 3.5 percent.",
+    rateNote:
+      "Guide rate from 5.9 percent. Depending on your profile, special terms from 3.5 percent may be possible.",
     body: [
-      "Do you have a regular monthly income? Are you between 18 and 65? Do you live in Switzerland and hold Swiss citizenship or a B or C permit? Are you free of debt collection, attachment and certificates of loss? Then we can look at the loan you want.",
-      "KSAG Insurance knows the Swiss credit market. Loans are also available with instalment insurance. This form is a request for advice. It is not a binding application to a bank.",
+      "KSAG Insurance knows the Swiss credit market and stays with you from the first assessment through to a fitting offer — including loans with instalment insurance.",
+      "This form is a request for advice. It is not a binding bank application and no contract is signed here.",
     ],
     requirementsTitle: "Usual requirements",
     requirements: [

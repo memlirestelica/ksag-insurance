@@ -7,7 +7,7 @@ export function PrivacyPage() {
   return (
     <>
       <PageHero title={t.privacy.title} lead={t.privacy.lead} />
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section-after-hero">
         <div className="container prose legal-page">
           <p className="muted">{t.privacy.updated}</p>
           <p className="note">{t.privacy.disclaimer}</p>

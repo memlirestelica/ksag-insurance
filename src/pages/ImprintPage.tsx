@@ -7,7 +7,7 @@ export function ImprintPage() {
   return (
     <>
       <PageHero title={t.imprint.title} lead={t.imprint.lead} />
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section-after-hero">
         <div className="container prose legal-page">
           {t.imprint.sections.map((section) => (
             <article className="content-block" key={section.title}>

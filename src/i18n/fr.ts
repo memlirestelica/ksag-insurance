@@ -133,9 +133,9 @@ export const fr: Dictionary = {
       "Ces thèmes font aussi partie du conseil. Demandez-nous.",
     topics: [
       { label: "Comptabilité", to: "/buchhaltung" },
-      { label: "Conseil juridique", to: "/buchhaltung/rechtsberatung" },
-      { label: "Conseil aux entreprises", to: "/buchhaltung/unternehmensberatung" },
-      { label: "Immobilier", to: "/buchhaltung/liegenschaften" },
+      { label: "Conseil juridique", to: "/buchhaltung#rechtsberatung" },
+      { label: "Conseil aux entreprises", to: "/buchhaltung#unternehmensberatung" },
+      { label: "Immobilier", to: "/buchhaltung#liegenschaften" },
       { label: "Sponsoring", to: "/sponsoring" },
       { label: "Emplois et carrière", to: "/jobs" },
     ],
@@ -546,6 +546,7 @@ export const fr: Dictionary = {
     terms: "CG",
     imprint: "Impressum",
     rights: "© 2026 KSAG Insurance GmbH. Tous droits réservés.",
+    madeBy: "Envie d’un site comme celui-ci ?",
   },
   privacy: {
     title: "Politique de confidentialité",
@@ -832,18 +833,22 @@ export const fr: Dictionary = {
     lead: "Maladie, vie, prévoyance, véhicule, ménage et responsabilité civile privée. Les textes sont chez les particuliers, pour que chaque police ait un seul endroit.",
   },
   credit: {
+    eyebrow: "Financement",
+    heroTitle: "Un crédit adapté à vos projets",
     title: "Crédit privé",
-    lead: "Un partenaire de financement indépendant à vos côtés. Crédit auto, crédit de construction ou crédit privé : nous cherchons l’offre qui correspond au budget.",
+    lead:
+      "Conseil indépendant pour crédit auto, crédit de construction et crédit privé. Nous comparons les offres suisses et trouvons le taux qui correspond à votre budget.",
     facts: [
-      { label: "Intérêt", value: "Dès 5.9 %" },
+      { label: "Taux indicatif", value: "Dès 5.9 %" },
       { label: "Durée", value: "6–120 mois" },
       { label: "Montant", value: "CHF 5 000–250 000" },
-      { label: "Montant du crédit", value: "Dès 3.5 %" },
+      { label: "Conditions spéciales", value: "Dès 3.5 %" },
     ],
-    rateNote: "L’offre commence à 5.9 pour cent. Le montant du crédit est annoncé dès 3.5 pour cent.",
+    rateNote:
+      "Taux indicatif dès 5.9 pour cent. Selon le profil, des conditions spéciales dès 3.5 pour cent peuvent être possibles.",
     body: [
-      "Vous avez un revenu mensuel régulier ? Vous avez entre 18 et 65 ans ? Vous habitez en Suisse et vous avez la nationalité suisse ou un permis B ou C ? Vous n’avez ni poursuites, ni saisies, ni actes de défaut de biens ? Alors nous pouvons examiner le crédit souhaité.",
-      "KSAG Insurance connaît le marché suisse du crédit. Les crédits existent aussi avec une assurance des mensualités. Ce formulaire est une demande de conseil. Ce n’est pas une demande ferme auprès d’une banque.",
+      "KSAG Insurance connaît le marché suisse du crédit et vous accompagne de la première estimation jusqu’à l’offre adaptée — y compris avec une assurance des mensualités.",
+      "Ce formulaire est une demande de conseil. Ce n’est pas une demande ferme auprès d’une banque et aucun contrat n’est signé ici.",
     ],
     requirementsTitle: "Conditions habituelles",
     requirements: [
