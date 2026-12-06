@@ -15,7 +15,7 @@ export function HealthComparePage() {
   return (
     <>
       <PageHero title={t.healthCompare.title} lead={t.healthCompare.lead} />
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section-after-hero">
         <div className="container split-layout">
           <div>
             <h2 className="mini-title">{t.healthCompare.stepsTitle}</h2>

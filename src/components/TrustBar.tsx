@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
+import { CountUp } from "./CountUp";
 import { useLanguage } from "../i18n/LanguageContext";
+import { revealItem, revealViewport, stagger } from "../motion";
 
 export function TrustBar() {
   const { t } = useLanguage();
@@ -9,23 +11,31 @@ export function TrustBar() {
       <div className="container">
         <div className="trust-inner">
           <p className="trust-label">{t.trust.label}</p>
-          <ul className="trust-stats">
+          <motion.ul
+            className="trust-stats"
+            initial="hidden"
+            whileInView="show"
+            viewport={revealViewport}
+            variants={stagger}
+          >
             {t.trust.stats.map((stat) => (
-              <li key={stat.label}>
-                <strong>{stat.value}</strong>
+              <motion.li key={stat.label} variants={revealItem}>
+                <strong>
+                  <CountUp value={stat.value} />
+                </strong>
                 <span>{stat.label}</span>
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         </div>
         <ul className="trust-list">
           {t.trust.items.map((item, index) => (
             <motion.li
               key={item}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
+              transition={{ duration: 0.55, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
             >
               {item}
             </motion.li>

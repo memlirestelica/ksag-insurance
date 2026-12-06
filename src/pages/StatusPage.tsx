@@ -13,7 +13,7 @@ export function StatusPage({ page }: StatusPageProps) {
   return (
     <>
       <PageHero title={data.title} lead={data.lead} />
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section-after-hero">
         <div className="container prose">
           <p>{data.body}</p>
           <Link className="btn btn-primary" to="/kontakt">

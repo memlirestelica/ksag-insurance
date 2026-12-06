@@ -1,60 +1,73 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { MAPS_LINK, OfficeMap } from "../components/OfficeMap";
+import { PhotoCard } from "../components/PhotoCard";
+import { ImageReveal, Reveal, RevealStagger } from "../components/Reveal";
 import { TrustBar } from "../components/TrustBar";
+import { SwissStamp } from "../components/Watermark";
 import { useLanguage } from "../i18n/LanguageContext";
+import { easeOut } from "../motion";
+import { photos } from "../photos";
 
-const HERO_IMG =
-  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=80";
 const PORTRAIT_IMG = `${import.meta.env.BASE_URL}photos/ademi.png`;
+
+const heroItem = {
+  hidden: { opacity: 0, y: "110%" },
+  show: { opacity: 1, y: "0%", transition: { duration: 0.85, ease: easeOut } },
+};
+
+const heroFade = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easeOut } },
+};
 
 export function HomePage() {
   const { t } = useLanguage();
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroY = useTransform(scrollYProgress, [0, 1], ["-6%", "12%"]);
 
   return (
     <>
-      <section className="hero" id="top" aria-label="Hero">
+      <section className="hero" id="top" aria-label="Hero" ref={heroRef}>
         <div className="hero-media" aria-hidden="true">
           <motion.img
-            src={HERO_IMG}
+            src={photos.hero}
             alt=""
-            initial={{ scale: 1.08 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+            style={{ y: heroY }}
+            initial={{ scale: 1.16 }}
+            animate={{ scale: 1.04 }}
+            transition={{ duration: 1.8, ease: easeOut }}
           />
           <div className="hero-overlay" />
         </div>
-        <div className="container hero-content">
-          <motion.p
-            className="hero-brand"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            {t.home.heroBrand}
-          </motion.p>
-          <motion.h1
-            className="hero-headline"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            {t.home.heroTitle}
-          </motion.h1>
-          <motion.p
-            className="hero-sub"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.2 }}
-          >
+        <motion.div
+          className="container hero-content"
+          initial="hidden"
+          animate="show"
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
+          }}
+        >
+          <div className="hero-mask">
+            <motion.p className="hero-brand" variants={heroItem}>
+              {t.home.heroBrand}
+            </motion.p>
+          </div>
+          <div className="hero-mask">
+            <motion.h1 className="hero-headline" variants={heroItem}>
+              {t.home.heroTitle}
+            </motion.h1>
+          </div>
+          <motion.p className="hero-sub" variants={heroFade}>
             {t.home.heroSub}
           </motion.p>
-          <motion.div
-            className="hero-actions"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
+          <motion.div className="hero-actions" variants={heroFade}>
             <Link className="btn btn-primary" to="/krankenkassenvergleich">
               {t.home.heroPrimary}
             </Link>
@@ -62,12 +75,15 @@ export function HomePage() {
               {t.home.heroSecondary}
             </Link>
           </motion.div>
-        </div>
+        </motion.div>
+        <a className="hero-scroll" href="#welcome" aria-label={t.home.welcomeTitle}>
+          <span className="hero-scroll-line" />
+        </a>
       </section>
 
       <TrustBar />
 
-      <section className="section welcome">
+      <section className="section welcome" id="welcome">
         <div className="container welcome-layout">
           <figure className="welcome-visual">
             <img src={PORTRAIT_IMG} alt={t.home.portraitAlt} />
@@ -75,8 +91,9 @@ export function HomePage() {
               <strong>{t.home.portraitName}</strong>
               <span>{t.home.portraitRole}</span>
             </figcaption>
+            <SwissStamp idPrefix="home-stamp" />
           </figure>
-          <div>
+          <Reveal delay={0.08}>
             <p className="eyebrow">{t.home.welcomeEyebrow}</p>
             <h2 className="section-title">{t.home.welcomeTitle}</h2>
             {t.home.welcomeBody.map((paragraph) => (
@@ -87,38 +104,49 @@ export function HomePage() {
             <Link className="btn btn-dark" to="/uber-uns">
               {t.common.more}
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <h2 className="section-title">{t.home.servicesTitle}</h2>
-          <div className="home-cards">
-            <Link className="home-card" to="/privatkunden">
-              <h3>{t.home.privateCardTitle}</h3>
-              <p>{t.home.privateCardBody}</p>
-              <span>{t.common.more}</span>
-            </Link>
-            <Link className="home-card" to="/firmenkunden">
-              <h3>{t.home.businessCardTitle}</h3>
-              <p>{t.home.businessCardBody}</p>
-              <span>{t.common.more}</span>
-            </Link>
-            <Link className="home-card" to="/kontakt">
-              <h3>{t.home.contactCardTitle}</h3>
-              <p>{t.home.contactCardBody}</p>
-              <span>{t.nav.contact}</span>
-            </Link>
-          </div>
+          <Reveal>
+            <h2 className="section-title">{t.home.servicesTitle}</h2>
+          </Reveal>
+          <RevealStagger className="services-grid services-grid-3">
+            <PhotoCard
+              to="/privatkunden"
+              image={photos.privateHome}
+              index={0}
+              title={t.home.privateCardTitle}
+              text={t.home.privateCardBody}
+              action={t.common.more}
+            />
+            <PhotoCard
+              to="/firmenkunden"
+              image={photos.business}
+              index={1}
+              title={t.home.businessCardTitle}
+              text={t.home.businessCardBody}
+              action={t.common.more}
+            />
+            <PhotoCard
+              to="/kontakt"
+              image={photos.consulting}
+              index={2}
+              title={t.home.contactCardTitle}
+              text={t.home.contactCardBody}
+              action={t.nav.contact}
+            />
+          </RevealStagger>
         </div>
       </section>
 
       <section className="section staff-band">
         <div className="container staff-layout">
-          <div>
-            <p className="eyebrow">{t.nav.credit}</p>
-            <h2 className="section-title">{t.credit.title}</h2>
+          <Reveal>
+            <p className="eyebrow">{t.credit.eyebrow}</p>
+            <h2 className="section-title">{t.credit.heroTitle}</h2>
             <p className="section-sub">{t.credit.lead}</p>
             <ul className="credit-facts">
               {t.credit.facts.map((fact) => (
@@ -131,27 +159,38 @@ export function HomePage() {
             <Link className="btn btn-primary" to="/privatkredit">
               {t.nav.credit}
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <h2 className="section-title">{t.home.reasonsTitle}</h2>
-          <div className="home-cards">
-            {t.home.reasons.map((reason) => (
-              <article className="home-card" key={reason.title}>
-                <h3>{reason.title}</h3>
-                <p>{reason.text}</p>
-              </article>
-            ))}
+      <section className="section why">
+        <div className="container why-layout">
+          <div className="why-visual-stack">
+            <ImageReveal className="why-visual-main" src={photos.whyMain} alt="" />
+            <ImageReveal className="why-visual-accent" src={photos.whyAccent} alt="" delay={0.12} />
+          </div>
+          <div>
+            <Reveal>
+              <h2 className="section-title">{t.home.reasonsTitle}</h2>
+            </Reveal>
+            <RevealStagger className="why-points">
+              {t.home.reasons.map((reason, index) => (
+                <motion.article className="why-point" variants={heroFade} key={reason.title}>
+                  <span className="why-point-icon">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{reason.title}</h3>
+                    <p>{reason.text}</p>
+                  </div>
+                </motion.article>
+              ))}
+            </RevealStagger>
           </div>
         </div>
       </section>
 
       <section className="section staff-band">
         <div className="container staff-layout">
-          <div>
+          <Reveal x={-24} y={20}>
             <h2 className="section-title">{t.home.staffTitle}</h2>
             <p className="section-sub">{t.home.staffBody}</p>
             <ul className="staff-list">
@@ -162,14 +201,14 @@ export function HomePage() {
             <Link className="btn btn-primary" to="/firmenkunden">
               {t.common.more}
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="section visit-band" aria-label={t.home.visitTitle}>
         <div className="container visit-layout">
           <OfficeMap className="visit-map" />
-          <div className="visit-card">
+          <Reveal className="visit-card" x={36} y={16}>
             <div>
               <p className="eyebrow">{t.home.visitEyebrow}</p>
               <h2 className="visit-title">{t.home.visitTitle}</h2>
@@ -191,7 +230,7 @@ export function HomePage() {
                 {t.nav.contact}
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

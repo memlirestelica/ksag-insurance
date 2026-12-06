@@ -3,6 +3,7 @@ import { ContactAside } from "../components/ContactAside";
 import { MAPS_LINK, OfficeMap } from "../components/OfficeMap";
 import { PageHero } from "../components/PageHero";
 import { useLanguage } from "../i18n/LanguageContext";
+import { photos } from "../photos";
 
 export function ContactPage() {
   const { t } = useLanguage();
@@ -16,8 +17,8 @@ export function ContactPage() {
 
   return (
     <>
-      <PageHero title={t.contact.title} lead={t.contact.lead} />
-      <section className="section contact" style={{ paddingTop: 0 }}>
+      <PageHero title={t.contact.title} lead={t.contact.lead} image={photos.property} />
+      <section className="section contact section-after-hero">
         <div className="container contact-layout">
           <form className="contact-form" onSubmit={onSubmit}>
             <h2 className="mini-title">{t.contact.formTitle}</h2>

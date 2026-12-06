@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { ContactAside } from "../components/ContactAside";
 import { PageHero } from "../components/PageHero";
+import { Reveal } from "../components/Reveal";
 import { useLanguage } from "../i18n/LanguageContext";
+import { photos } from "../photos";
 
 export function CreditPage() {
   const { t } = useLanguage();
@@ -15,36 +17,59 @@ export function CreditPage() {
 
   return (
     <>
-      <PageHero title={t.credit.title} lead={t.credit.lead} />
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container prose">
-          <ul className="credit-facts credit-facts-light">
-            {t.credit.facts.map((fact) => (
-              <li key={fact.label}>
-                <strong>{fact.value}</strong>
-                <span>{fact.label}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="note">{t.credit.rateNote}</p>
-          {t.credit.body.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <h2>{t.credit.requirementsTitle}</h2>
-          <ul>
-            {t.credit.requirements.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <h2>{t.credit.offersTitle}</h2>
-          <ul>
-            {t.credit.offers.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+      <PageHero
+        eyebrow={t.credit.eyebrow}
+        title={t.credit.heroTitle}
+        lead={t.credit.lead}
+        image={photos.house}
+        imagePosition="center 58%"
+      />
+      <section className="section section-after-hero">
+        <div className="container">
+          <Reveal className="biz-product">
+            <article className="biz-product-inner">
+              <div className="biz-product-media" aria-hidden="true">
+                <img src={photos.credit} alt="" />
+              </div>
+              <div className="biz-product-copy">
+                <span className="biz-product-index">01</span>
+                <h3>{t.credit.title}</h3>
+                <ul className="credit-facts credit-facts-light">
+                  {t.credit.facts.map((fact) => (
+                    <li key={fact.label}>
+                      <strong>{fact.value}</strong>
+                      <span>{fact.label}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="note">{t.credit.rateNote}</p>
+                {t.credit.body.map((paragraph) => (
+                  <p className="biz-product-lead" key={paragraph}>
+                    {paragraph}
+                  </p>
+                ))}
+                <div className="biz-product-block">
+                  <h4>{t.credit.requirementsTitle}</h4>
+                  <ul>
+                    {t.credit.requirements.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="biz-product-block">
+                  <h4>{t.credit.offersTitle}</h4>
+                  <ul>
+                    {t.credit.offers.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </Reveal>
         </div>
       </section>
-      <section className="section contact" style={{ paddingTop: 0 }}>
+      <section className="section contact" id="kredit-anfrage">
         <div className="container contact-layout">
           <form className="contact-form" onSubmit={onSubmit}>
             <h2 className="mini-title">{t.credit.formTitle}</h2>

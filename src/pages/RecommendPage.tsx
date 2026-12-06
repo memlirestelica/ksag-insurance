@@ -15,7 +15,7 @@ export function RecommendPage() {
   return (
     <>
       <PageHero title={t.recommend.title} lead={t.recommend.lead} />
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section-after-hero">
         <div className="container split-layout">
           <div className="prose">
             <p className="reward-callout">{t.recommend.reward}</p>

@@ -136,9 +136,9 @@ export const de: Dictionary = {
       "Diese Themen gehören ebenfalls zur Beratung. Sprechen Sie uns darauf an.",
     topics: [
       { label: "Buchhaltung", to: "/buchhaltung" },
-      { label: "Rechtsberatung", to: "/buchhaltung/rechtsberatung" },
-      { label: "Unternehmensberatung", to: "/buchhaltung/unternehmensberatung" },
-      { label: "Liegenschaften", to: "/buchhaltung/liegenschaften" },
+      { label: "Rechtsberatung", to: "/buchhaltung#rechtsberatung" },
+      { label: "Unternehmensberatung", to: "/buchhaltung#unternehmensberatung" },
+      { label: "Liegenschaften", to: "/buchhaltung#liegenschaften" },
       { label: "Sponsoring", to: "/sponsoring" },
       { label: "Jobs und Karriere", to: "/jobs" },
     ],
@@ -604,6 +604,7 @@ export const de: Dictionary = {
     terms: "AGB",
     imprint: "Impressum",
     rights: "© 2026 KSAG Insurance GmbH. Alle Rechte vorbehalten.",
+    madeBy: "Website wie diese gewünscht?",
   },
   privacy: {
     title: "Datenschutzerklärung",
@@ -897,19 +898,22 @@ export const de: Dictionary = {
       "Krankenversicherung, Lebensversicherung, Vorsorge, Fahrzeug, Hausrat und Privathaftpflicht. Die Texte stehen bei den Privatkunden, damit jede Police einen Ort hat.",
   },
   credit: {
+    eyebrow: "Finanzierung",
+    heroTitle: "Kredit, der zu Ihren Plänen passt",
     title: "Privatkredit",
     lead:
-      "Ein unabhängiger Finanzierungspartner an Ihrer Seite. Ob Autokredit, Baukredit oder Privatkredit: wir suchen das Angebot, das zum Budget passt.",
+      "Unabhängige Beratung für Autokredit, Baukredit und Privatkredit. Wir vergleichen Schweizer Angebote und finden die Rate, die zu Ihrem Budget gehört.",
     facts: [
-      { label: "Zins", value: "Ab 5.9%" },
+      { label: "Richtzins", value: "Ab 5.9%" },
       { label: "Laufzeit", value: "6–120 Monate" },
       { label: "Betrag", value: "CHF 5'000–250'000" },
-      { label: "Kreditsumme", value: "Ab 3.5%" },
+      { label: "Sonderkonditionen", value: "Ab 3.5%" },
     ],
-    rateNote: "Das Angebot beginnt bei 5.9 Prozent. Die Kreditsumme ist ab 3.5 Prozent ausgeschrieben.",
+    rateNote:
+      "Richtzins ab 5.9 Prozent. Je nach Profil sind Sonderkonditionen ab 3.5 Prozent möglich.",
     body: [
-      "Sie haben ein regelmässiges monatliches Einkommen? Sie sind zwischen 18 und 65 Jahre alt? Sie wohnen in der Schweiz und haben das Schweizer Bürgerrecht oder eine Aufenthalts- oder Niederlassungsbewilligung B oder C? Sie haben keine Betreibungen, Pfändungen oder Verlustscheine? Dann können wir Ihren Wunschkredit prüfen.",
-      "KSAG Insurance kennt den Schweizer Kreditmarkt. Kredite gibt es auch mit Ratenversicherung. Das Formular ist eine Beratungsanfrage, kein verbindlicher Antrag bei einer Bank.",
+      "KSAG Insurance kennt den Schweizer Kreditmarkt und begleitet Sie von der ersten Einschätzung bis zum passenden Angebot — inklusive Kredit mit Ratenversicherung.",
+      "Das Formular ist eine Beratungsanfrage. Es ist kein verbindlicher Antrag bei einer Bank und kein Vertragsabschluss.",
     ],
     requirementsTitle: "Übliche Voraussetzungen",
     requirements: [
